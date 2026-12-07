@@ -744,6 +744,18 @@
     <Compile Include="ReportesAnexos\Anexo3GestorDeNegocios.Designer.cs">
       <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo6BIS.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo6BIS.Designer.cs">
+      <DependentUpon>XtraAnexo6BIS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo6.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo6.Designer.cs">
+      <DependentUpon>XtraAnexo6.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo5.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -959,6 +971,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\Anexo3GestorDeNegocios.resx">
       <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo6BIS.resx">
+      <DependentUpon>XtraAnexo6BIS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo6.resx">
+      <DependentUpon>XtraAnexo6.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\XtraAnexo5.resx">
       <DependentUpon>XtraAnexo5.cs</DependentUpon>
