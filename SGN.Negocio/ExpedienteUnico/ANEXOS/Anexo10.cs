@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace SGN.Negocio.ExpedienteUnico.ANEXOS
 {
     /// <summary>Datos de las rejillas de ANEXO 10.docx.</summary>
@@ -29,18 +31,9 @@ namespace SGN.Negocio.ExpedienteUnico.ANEXOS
         public string AutoridadEmisoraIdentificacion { get; set; } = "";
         public string NumeroIdentificacion { get; set; } = "";
 
-        public string DependienteEconomico1Nombres { get; set; } = "";
-        public string DependienteEconomico1ApellidoPaterno { get; set; } = "";
-        public string DependienteEconomico1ApellidoMaterno { get; set; } = "";
-        public string DependienteEconomico1Curp { get; set; } = "";
-        public string DependienteEconomico1Rfc { get; set; } = "";
-        public string DependienteEconomico1Parentesco { get; set; } = "";
 
-        public string DependienteEconomico2Nombres { get; set; } = "";
-        public string DependienteEconomico2ApellidoPaterno { get; set; } = "";
-        public string DependienteEconomico2ApellidoMaterno { get; set; } = "";
-        public string DependienteEconomico2Curp { get; set; } = "";
-        public string DependienteEconomico2Rfc { get; set; } = "";
-        public string DependienteEconomico2Parentesco { get; set; } = "";
+        public List<ListaDependientesEconomicos> ListaDependientesEconomicos { get; set; } = new List<ListaDependientesEconomicos>();
+
+
     }
 }

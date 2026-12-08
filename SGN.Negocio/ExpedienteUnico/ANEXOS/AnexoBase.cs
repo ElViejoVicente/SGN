@@ -14,7 +14,9 @@ namespace SGN.Negocio.ExpedienteUnico.ANEXOS
 
         public bool FirmaNotario = false;
 
-        public bool SegundaRejilla = false;
+        public bool ExistenBeneficiarios = false;
+
+        public bool MostrarSegundaRejilla = false;
 
 
 
