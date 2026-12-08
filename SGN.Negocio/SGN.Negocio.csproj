@@ -93,6 +93,7 @@
     <Compile Include="CRUD\DatosCrud.cs" />
     <Compile Include="Estadistica\DatosEstadisticas.cs" />
     <Compile Include="Estadistica\ListaEstatusExpedientes.cs" />
+    <Compile Include="ExpedienteUnico\ANEXOS\Anexo3PatriaPotestad.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo3.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo3ConApoderado.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo3ConTestigoARuegoYEncargo.cs" />

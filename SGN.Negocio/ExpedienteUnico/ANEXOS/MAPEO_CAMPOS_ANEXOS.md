@@ -14,11 +14,12 @@ La misma estructura de rejillas se conserva por separado en las siguientes clase
 | `Anexo3ConApoderado` | `ANEXO 3 CON APODERADO.docx` |
 | `Anexo3ConTestigoARuegoYEncargo` | `ANEXO 3 CON TESTIGO A RUEGO Y ENCARGO.docx` |
 | `Anexo3GestorDeNegocios` | `ANEXO 3 GESTOR DE NEGOCIOS.docx` |
+| `Anexo3PatriaPotestad` | `ANEXO 3 PATRIA POTESTAD.docx` |
 
 | Propiedad | Etiqueta de la rejilla de origen | PreCargar con el Campo Origen|
 |---|---|
-| `ApellidoPaterno` | APELLIDO PATERNO | ApellidoPaterno |
-| `ApellidoMaterno` | APELLIDO MATERNO | ApellidoMaterno |
+| `ApellidoPaterno` | PRIMER APELLIDO  | ApellidoPaterno |
+| `ApellidoMaterno` | SEGUNDO APELLIDO | ApellidoMaterno |
 | `Nombres` | NOMBRE (S) | Nombres |
 | `FechaNacimiento` | FECHA DE NACIMIENTO | FechaNacimiento |
 | `PaisNacimiento` | PAIS DE NACIMIENTO |
@@ -50,7 +51,10 @@ La misma estructura de rejillas se conserva por separado en las siguientes clase
 | `DomicilioNacionalCodigoPostal` | Segunda rejilla: CODIGO POSTAL |
 | `DomicilioNacionalPais` | Segunda rejilla: PAIS |
 
-Agrupar o mostrar por separado los campos de  : "Segunda rejilla" y llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
+Agrupar o mostrar por separado los campos de  : "Segunda rejilla"
+llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
+Agregar un checkBox Para habilitar o deshabiltar toda la agrupacion  "Segunda rejilla" ya que es opcional si se deshabilita permitir dejar los campos vacios
+Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : SegundaRejilla
 
 
 ## Anexo 4
@@ -85,7 +89,8 @@ Clase `Anexo4`; origen: `ANEXO 4.docx`.
 | `RepresentanteAutoridadEmisoraIdentificacion` | Representante: AUTORIDAD QUE LA EMITE |
 | `RepresentanteNumeroIdentificacion` | Representante: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Representante" y llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
+Agrupar o mostrar por separado los campos de  : "Representante"
+llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
 
 ## Anexo 4 Bis
@@ -118,7 +123,8 @@ Clase `Anexo4Bis`; origen: `ANEXO 4 BIS.docx`.
 | `ServidorPublicoAutoridadEmisoraIdentificacion` | Servidor publico: AUTORIDAD QUE LA EMITE |
 | `ServidorPublicoNumeroIdentificacion` | Servidor publico: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Servidor publico" y llamar o titular a esta agrupacion como : "SERVIDOR PUBLICO QUE REALIZA EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL MEXICANA DE DERECHO PUBLICO DE QUE SE TRATE" 
+Agrupar o mostrar por separado los campos de  : "Servidor publico"
+llamar o titular a esta agrupacion como : "SERVIDOR PUBLICO QUE REALIZA EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL MEXICANA DE DERECHO PUBLICO DE QUE SE TRATE" 
 
 
 ## Anexo 5
@@ -158,8 +164,10 @@ Clase `Anexo5`; origen: `ANEXO 5.docx`.
 | `DomicilioNacionalCodigoPostal` | Segunda rejilla: CODIGO POSTAL |
 | `DomicilioNacionalPais` | Segunda rejilla: PAIS |
 
-Agrupar o mostrar por separado los campos de  : "Segunda rejilla" y llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
-
+Agrupar o mostrar por separado los campos de  : "Segunda rejilla"
+llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
+Agregar un checkBox Para habilitar o deshabiltar toda la agrupacion  "Segunda rejilla" ya que es opcional si se deshabilita permitir dejar los campos vacios
+Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : SegundaRejilla
 
 ## Anexo 6
 
@@ -194,7 +202,8 @@ Clase `Anexo6`; origen: `ANEXO 6.docx`.
 | `RepresentanteAutoridadEmisoraIdentificacion` | Representante: AUTORIDAD QUE LA EMITE |
 | `RepresentanteNumeroIdentificacion` | Representante: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Representante" y llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
+Agrupar o mostrar por separado los campos de  : "Representante"
+llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
 
 ## Anexo 6 Bis
@@ -226,7 +235,8 @@ Clase `Anexo6Bis`; origen: `ANEXO 6 BIS.docx`.
 | `RepresentanteAutoridadEmisoraIdentificacion` | Representante: AUTORIDAD QUE LA EMITE |
 | `RepresentanteNumeroIdentificacion` | Representante: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Representante" y llamar o titular a esta agrupacion como : "REPRESENTANTE, APODERADO LEGAL O PERSONA QUE REALIZA EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL DE QUE SE TRATE" 
+Agrupar o mostrar por separado los campos de  : "Representante"
+llamar o titular a esta agrupacion como : "REPRESENTANTE, APODERADO LEGAL O PERSONA QUE REALIZA EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL DE QUE SE TRATE" 
 
 
 ## Anexo 7

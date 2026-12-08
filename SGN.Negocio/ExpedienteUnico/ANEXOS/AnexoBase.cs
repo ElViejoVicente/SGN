@@ -11,5 +11,14 @@ namespace SGN.Negocio.ExpedienteUnico.ANEXOS
 
 
         public Dictionary<string, string> DocumentosSeleccionados { get; set; } = new Dictionary<string, string>();
+
+        public bool FirmaNotario = false;
+
+        public bool SegundaRejilla = false;
+
+
+
+
+
     }
 }

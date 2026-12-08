@@ -744,6 +744,12 @@
     <Compile Include="ReportesAnexos\Anexo3GestorDeNegocios.Designer.cs">
       <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo3PatriaPotestad.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo3PatriaPotestad.Designer.cs">
+      <DependentUpon>XtraAnexo3PatriaPotestad.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo6BIS.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -971,6 +977,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\Anexo3GestorDeNegocios.resx">
       <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo3PatriaPotestad.resx">
+      <DependentUpon>XtraAnexo3PatriaPotestad.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\XtraAnexo6BIS.resx">
       <DependentUpon>XtraAnexo6BIS.cs</DependentUpon>
