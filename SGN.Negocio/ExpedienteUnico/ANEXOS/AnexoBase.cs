@@ -18,7 +18,7 @@ namespace SGN.Negocio.ExpedienteUnico.ANEXOS
 
         public bool MostrarSegundaRejilla = false;
 
-
+        public DateTime FechaImpresion = DateTime.Now;
 
 
 

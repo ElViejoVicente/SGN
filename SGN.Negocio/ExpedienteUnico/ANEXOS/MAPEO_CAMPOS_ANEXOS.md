@@ -358,19 +358,15 @@ Clase `Anexo10`; origen: `ANEXO 10.docx`.
 | `NombreIdentificacion` | NOMBRE DE LA IDENTIFICACION |
 | `AutoridadEmisoraIdentificacion` | AUTORIDAD QUE LA EMITE |
 | `NumeroIdentificacion` | NUMERO DE IDENTIFICACION |
-| `DependienteEconomico1Nombres` | Dependiente economico 1: NOMBRE |
-| `DependienteEconomico1ApellidoPaterno` | Dependiente economico 1: PRIMER APELLIDO |
-| `DependienteEconomico1ApellidoMaterno` | Dependiente economico 1: SEGUNDO APELLIDO |
-| `DependienteEconomico1Curp` | Dependiente economico 1: CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO |
-| `DependienteEconomico1Rfc` | Dependiente economico 1: CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
-| `DependienteEconomico1Parentesco` | Dependiente economico 1: PARENTESCO |
-| `DependienteEconomico2Nombres` | Dependiente economico 2: NOMBRE |
-| `DependienteEconomico2ApellidoPaterno` | Dependiente economico 2: PRIMER APELLIDO |
-| `DependienteEconomico2ApellidoMaterno` | Dependiente economico 2: SEGUNDO APELLIDO |
-| `DependienteEconomico2Curp` | Dependiente economico 2: CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO |
-| `DependienteEconomico2Rfc` | Dependiente economico 2: CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
-| `DependienteEconomico2Parentesco` | Dependiente economico 2: PARENTESCO |
+| `ListaDependientesEconomicos[].Nombres` | Dependiente economico: NOMBRE |
+| `ListaDependientesEconomicos[].ApellidoPaterno` | Dependiente economico: PRIMER APELLIDO |
+| `ListaDependientesEconomicos[].ApellidoMaterno` | Dependiente economico: SEGUNDO APELLIDO |
+| `ListaDependientesEconomicos[].Curp` | Dependiente economico: CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO |
+| `ListaDependientesEconomicos[].Rfc` | Dependiente economico: CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
+| `ListaDependientesEconomicos[].Parentesco` | Dependiente economico: PARENTESCO |
 
-Agrupar o mostrar por separado los campos de  : "Dependiente economico 1" y "Dependiente economico 2"
+Agrupar o mostrar por separado los campos de  : "Dependientes economicos"
 llamar o titular a esta agrupacion como : "II. DEPENDIENTES ECONOMICOS"
+
+Solo para el Anexo 10, la seccion incluira la opcion **[Agregar beneficiario]**. Cada vez que se use, se podra capturar un nuevo dependiente economico en `ListaDependientesEconomicos`. La lista admite de 0 a N beneficiarios y la seccion muestra un bloque de campos por cada elemento registrado.
 
