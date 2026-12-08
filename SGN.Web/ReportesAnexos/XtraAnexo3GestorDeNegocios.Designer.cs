@@ -1,6 +1,6 @@
 ﻿namespace SGN.Web.ReportesAnexos
 {
-    partial class Anexo3GestorDeNegocios
+    partial class XtraAnexo3GestorDeNegocios
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Anexo3GestorDeNegocios));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraAnexo3GestorDeNegocios));
             this.TopMargin = new DevExpress.XtraReports.UI.TopMarginBand();
             this.xrLabel56 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel55 = new DevExpress.XtraReports.UI.XRLabel();

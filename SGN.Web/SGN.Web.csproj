@@ -738,17 +738,35 @@
     <Compile Include="ReportesAnexos\reporteExUnicoV2.aspx.designer.cs">
       <DependentUpon>reporteExUnicoV2.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ReportesAnexos\Anexo3GestorDeNegocios.cs">
+    <Compile Include="ReportesAnexos\XtraAnexo3GestorDeNegocios.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="ReportesAnexos\Anexo3GestorDeNegocios.Designer.cs">
-      <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
+    <Compile Include="ReportesAnexos\XtraAnexo3GestorDeNegocios.Designer.cs">
+      <DependentUpon>XtraAnexo3GestorDeNegocios.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo3PatriaPotestad.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo3PatriaPotestad.Designer.cs">
       <DependentUpon>XtraAnexo3PatriaPotestad.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo8.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo8.Designer.cs">
+      <DependentUpon>XtraAnexo8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo7Bis.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo7Bis.Designer.cs">
+      <DependentUpon>XtraAnexo7Bis.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo7.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo7.Designer.cs">
+      <DependentUpon>XtraAnexo7.cs</DependentUpon>
     </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo6BIS.cs">
       <SubType>Component</SubType>
@@ -975,11 +993,20 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="ReportesAnexos\Anexo3GestorDeNegocios.resx">
-      <DependentUpon>Anexo3GestorDeNegocios.cs</DependentUpon>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo3GestorDeNegocios.resx">
+      <DependentUpon>XtraAnexo3GestorDeNegocios.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\XtraAnexo3PatriaPotestad.resx">
       <DependentUpon>XtraAnexo3PatriaPotestad.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo8.resx">
+      <DependentUpon>XtraAnexo8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo7Bis.resx">
+      <DependentUpon>XtraAnexo7Bis.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo7.resx">
+      <DependentUpon>XtraAnexo7.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\XtraAnexo6BIS.resx">
       <DependentUpon>XtraAnexo6BIS.cs</DependentUpon>

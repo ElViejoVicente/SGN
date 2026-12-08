@@ -6,9 +6,9 @@ using System.Drawing;
 
 namespace SGN.Web.ReportesAnexos
 {
-    public partial class Anexo3GestorDeNegocios : DevExpress.XtraReports.UI.XtraReport
+    public partial class XtraAnexo7Bis : DevExpress.XtraReports.UI.XtraReport
     {
-        public Anexo3GestorDeNegocios()
+        public XtraAnexo7Bis()
         {
             InitializeComponent();
         }

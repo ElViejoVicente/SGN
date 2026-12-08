@@ -192,8 +192,8 @@ Clase `Anexo6`; origen: `ANEXO 6.docx`.
 | `Pais` | PAIS |
 | `NumeroTelefono` | NUMERO(S) DE TELEFONO DE DICHO DOMICILIO, INCLUIDA LA CLAVE DE LARGA DISTANCIA Y, EN SU CASO, EXTENSION |
 | `CorreoElectronico` | CORREO ELECTRONICO |
-| `RepresentanteApellidoPaterno` | Representante: APELLIDO PATERNO |
-| `RepresentanteApellidoMaterno` | Representante: APELLIDO MATERNO |
+| `RepresentanteApellidoPaterno` | Representante: PRIMER APELLIDO |
+| `RepresentanteApellidoMaterno` | Representante: SEGUNDO APELLIDO |
 | `RepresentanteNombres` | Representante: NOMBRE (S) |
 | `RepresentanteFechaNacimiento` | Representante: FECHA DE NACIMIENTO |
 | `RepresentanteCurp` | Representante: CLAVE UNICA DE REGISTRO DE POBLACION |
@@ -225,8 +225,8 @@ Clase `Anexo6Bis`; origen: `ANEXO 6 BIS.docx`.
 | `Pais` | PAIS |
 | `NumeroTelefono` | NUMERO DE TELEFONO DE DICHO DOMICILIO, INCLUIDA LA CLAVE DE LARGA DISTANCIA Y, EN SU CASO, LA EXTENSION |
 | `CorreoElectronico` | CORREO ELECTRONICO |
-| `RepresentanteApellidoPaterno` | Representante: APELLIDO PATERNO |
-| `RepresentanteApellidoMaterno` | Representante: APELLIDO MATERNO |
+| `RepresentanteApellidoPaterno` | Representante: PRIMER APELLIDO |
+| `RepresentanteApellidoMaterno` | Representante: SEGUNDO APELLIDO |
 | `RepresentanteNombres` | Representante: NOMBRE (S) |
 | `RepresentanteFechaNacimiento` | Representante: FECHA DE NACIMIENTO |
 | `RepresentanteCurp` | Representante: CLAVE UNICA DE REGISTRO DE POBLACION |
@@ -260,8 +260,8 @@ Clase `Anexo7`; origen: `ANEXO 7.docx`.
 | `Pais` | PAIS |
 | `NumeroTelefono` | NUMERO DE TELEFONO DE DICHO DOMICILIO, INCLUIDA LA CLAVE DE LARGA DISTANCIA Y, EN SU CASO, LA EXTENSION |
 | `CorreoElectronico` | CORREO ELECTRONICO |
-| `RepresentanteApellidoPaterno` | Representante: APELLIDO PATERNO |
-| `RepresentanteApellidoMaterno` | Representante: APELLIDO MATERNO |
+| `RepresentanteApellidoPaterno` | Representante: PRIMER APELLIDO |
+| `RepresentanteApellidoMaterno` | Representante: SEGUNDO APELLIDO |
 | `RepresentanteNombres` | Representante: NOMBRE (S) |
 | `RepresentanteFechaNacimiento` | Representante: FECHA DE NACIMIENTO |
 | `RepresentanteCurp` | Representante: CLAVE UNICA DE REGISTRO DE POBLACION |
@@ -270,7 +270,8 @@ Clase `Anexo7`; origen: `ANEXO 7.docx`.
 | `RepresentanteAutoridadEmisoraIdentificacion` | Representante: AUTORIDAD QUE LA EMITE |
 | `RepresentanteNumeroIdentificacion` | Representante: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Representante" y llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
+Agrupar o mostrar por separado los campos de  : "Representante"
+llamar o titular a esta agrupacion como : "DEL REPRESENTANTE, APODERADOS LEGALES O PERSONAS QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
 
 ## Anexo 7 Bis
@@ -290,15 +291,16 @@ Clase `Anexo7Bis`; origen: `ANEXO 7 BIS.docx`.
 | `Estado` | ESTADO |
 | `CodigoPostal` | CODIGO POSTAL |
 | `Pais` | PAIS |
-| `FuncionarioApellidoPaterno` | Funcionario o servidor publico: APELLIDO PATERNO |
-| `FuncionarioApellidoMaterno` | Funcionario o servidor publico: APELLIDO MATERNO |
+| `FuncionarioApellidoPaterno` | Funcionario o servidor publico: PRIMER APELLIDO |
+| `FuncionarioApellidoMaterno` | Funcionario o servidor publico: SEGUNDO APELLIDO |
 | `FuncionarioNombres` | Funcionario o servidor publico: NOMBRE (S) |
 | `FuncionarioFechaNacimiento` | Funcionario o servidor publico: FECHA DE NACIMIENTO |
 | `FuncionarioNombreIdentificacion` | Funcionario o servidor publico: NOMBRE DE LA IDENTIFICACION |
 | `FuncionarioAutoridadEmisoraIdentificacion` | Funcionario o servidor publico: AUTORIDAD QUE LA EMITE |
 | `FuncionarioNumeroIdentificacion` | Funcionario o servidor publico: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Funcionario o servidor publico" y llamar o titular a esta agrupacion como : "DEL FUNCIONARIO O SERVIDOR PUBLICO QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
+Agrupar o mostrar por separado los campos de  : "Funcionario o servidor publico"
+llamar o titular a esta agrupacion como : "DEL FUNCIONARIO O SERVIDOR PUBLICO QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
 
 ## Anexo 8
@@ -310,8 +312,8 @@ Clase `Anexo8`; origen: `ANEXO 8.docx`.
 | `DenominacionRazonSocialFiduciario` | DENOMINACION O RAZON SOCIAL DEL FIDUCIARIO |
 | `NumeroReferenciaIdentificadorFideicomiso` | NUMERO, REFERENCIA O IDENTIFICADOR DEL FIDEICOMISO |
 | `RfcFideicomiso` | CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES DEL FIDEICOMISO |
-| `ApoderadoDelegadoApellidoPaterno` | Apoderado legal o delegado fiduciario: APELLIDO PATERNO |
-| `ApoderadoDelegadoApellidoMaterno` | Apoderado legal o delegado fiduciario: APELLIDO MATERNO |
+| `ApoderadoDelegadoApellidoPaterno` | Apoderado legal o delegado fiduciario: PRIMER APELLIDO |
+| `ApoderadoDelegadoApellidoMaterno` | Apoderado legal o delegado fiduciario: SEGUNDO APELLIDO |
 | `ApoderadoDelegadoNombres` | Apoderado legal o delegado fiduciario: NOMBRE (S) |
 | `ApoderadoDelegadoFechaNacimiento` | Apoderado legal o delegado fiduciario: FECHA DE NACIMIENTO |
 | `ApoderadoDelegadoCurp` | Apoderado legal o delegado fiduciario: CLAVE UNICA DE REGISTRO DE POBLACION |
@@ -320,5 +322,6 @@ Clase `Anexo8`; origen: `ANEXO 8.docx`.
 | `ApoderadoDelegadoAutoridadEmisoraIdentificacion` | Apoderado legal o delegado fiduciario: AUTORIDAD QUE LA EMITE |
 | `ApoderadoDelegadoNumeroIdentificacion` | Apoderado legal o delegado fiduciario: NUMERO DE IDENTIFICACION |
 
-Agrupar o mostrar por separado los campos de  : "Apoderado legal o delegado fiduciario" y llamar o titular a esta agrupacion como : "DEL APODERADO LEGAL O DELEGADO  FIDUCIARIO QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
+Agrupar o mostrar por separado los campos de  : "Apoderado legal o delegado fiduciario"
+llamar o titular a esta agrupacion como : "DEL APODERADO LEGAL O DELEGADO  FIDUCIARIO QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
