@@ -738,6 +738,12 @@
     <Compile Include="ReportesAnexos\reporteExUnicoV2.aspx.designer.cs">
       <DependentUpon>reporteExUnicoV2.aspx</DependentUpon>
     </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo10.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportesAnexos\XtraAnexo10.Designer.cs">
+      <DependentUpon>XtraAnexo10.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportesAnexos\XtraAnexo3GestorDeNegocios.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -992,6 +998,9 @@
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportesAnexos\XtraAnexo10.resx">
+      <DependentUpon>XtraAnexo10.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportesAnexos\XtraAnexo3GestorDeNegocios.resx">
       <DependentUpon>XtraAnexo3GestorDeNegocios.cs</DependentUpon>

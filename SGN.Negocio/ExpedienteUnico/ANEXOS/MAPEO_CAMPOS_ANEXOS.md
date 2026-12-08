@@ -325,3 +325,52 @@ Clase `Anexo8`; origen: `ANEXO 8.docx`.
 Agrupar o mostrar por separado los campos de  : "Apoderado legal o delegado fiduciario"
 llamar o titular a esta agrupacion como : "DEL APODERADO LEGAL O DELEGADO  FIDUCIARIO QUE REALIZAN EL ACTO U OPERACIÓN A NOMBRE DE LA PERSONA MORAL" 
 
+
+
+## Anexo 10
+
+Clase `Anexo10`; origen: `ANEXO 10.docx`.
+
+| Propiedad | Etiqueta de la rejilla de origen |
+|---|---|
+| `Nombres` | NOMBRE |
+| `ApellidoPaterno` | PRIMER APELLIDO |
+| `ApellidoMaterno` | SEGUNDO APELLIDO |
+| `Rfc` | CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
+| `Curp` | CLAVE UNICA DE REGISTRO DE POBLACION |
+| `FechaNacimiento` | FECHA DE NACIMIENTO |
+| `Cargo` | CARGO |
+| `AmbitoAdscripcion` | Area de adscripcion: AMBITO |
+| `EstadoAdscripcion` | Area de adscripcion: ESTADO |
+| `MunicipioAdscripcion` | Area de adscripcion: MUNICIPIO |
+| `InstitucionEnQueLabora` | Area de adscripcion: INSTITUCION EN QUE LABORA |
+| `DomicilioCalleAvenidaVia` | DOMICILIO- CALLE, AVENIDA O VIA |
+| `NumeroExterior` | NUMERO EXTERIOR |
+| `NumeroInterior` | NUMERO INTERIOR |
+| `Colonia` | COLONIA |
+| `Ciudad` | CIUDAD |
+| `Municipio` | MUNICIPIO |
+| `Estado` | ESTADO |
+| `CodigoPostal` | CODIGO POSTAL |
+| `Pais` | PAIS |
+| `FechaAltaPuesto` | FECHA DE ALTA DEL PUESTO |
+| `FechaBajaPuesto` | FECHA DE BAJA DEL PUESTO |
+| `NombreIdentificacion` | NOMBRE DE LA IDENTIFICACION |
+| `AutoridadEmisoraIdentificacion` | AUTORIDAD QUE LA EMITE |
+| `NumeroIdentificacion` | NUMERO DE IDENTIFICACION |
+| `DependienteEconomico1Nombres` | Dependiente economico 1: NOMBRE |
+| `DependienteEconomico1ApellidoPaterno` | Dependiente economico 1: PRIMER APELLIDO |
+| `DependienteEconomico1ApellidoMaterno` | Dependiente economico 1: SEGUNDO APELLIDO |
+| `DependienteEconomico1Curp` | Dependiente economico 1: CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO |
+| `DependienteEconomico1Rfc` | Dependiente economico 1: CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
+| `DependienteEconomico1Parentesco` | Dependiente economico 1: PARENTESCO |
+| `DependienteEconomico2Nombres` | Dependiente economico 2: NOMBRE |
+| `DependienteEconomico2ApellidoPaterno` | Dependiente economico 2: PRIMER APELLIDO |
+| `DependienteEconomico2ApellidoMaterno` | Dependiente economico 2: SEGUNDO APELLIDO |
+| `DependienteEconomico2Curp` | Dependiente economico 2: CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO |
+| `DependienteEconomico2Rfc` | Dependiente economico 2: CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
+| `DependienteEconomico2Parentesco` | Dependiente economico 2: PARENTESCO |
+
+Agrupar o mostrar por separado los campos de  : "Dependiente economico 1" y "Dependiente economico 2"
+llamar o titular a esta agrupacion como : "II. DEPENDIENTES ECONOMICOS"
+

@@ -106,6 +106,7 @@
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo7.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo7Bis.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\Anexo8.cs" />
+    <Compile Include="ExpedienteUnico\ANEXOS\Anexo10.cs" />
     <Compile Include="ExpedienteUnico\ANEXOS\AnexoBase.cs" />
     <Compile Include="ExpedienteUnico\DatosExpedienteUnico.cs" />
     <Compile Include="ExpedienteUnico\ListaConsultaBasicaLN.cs" />
