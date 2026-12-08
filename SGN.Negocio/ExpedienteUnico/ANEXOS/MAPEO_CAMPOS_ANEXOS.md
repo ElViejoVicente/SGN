@@ -53,8 +53,8 @@ La misma estructura de rejillas se conserva por separado en las siguientes clase
 
 Agrupar o mostrar por separado los campos de  : "Segunda rejilla"
 llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
-Agregar un checkBox Para habilitar o deshabiltar toda la agrupacion  "Segunda rejilla" ya que es opcional si se deshabilita permitir dejar los campos vacios
-Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : SegundaRejilla
+Agregar un checkBox para habilitar o deshabilitar toda la agrupación "Segunda rejilla" con el rótulo **Mostrar campos de residencia en el extranjero (si esta opción está deshabilitada, no se incluirán en el reporte)**. Si se deshabilita, se permite dejar los campos vacíos.
+Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : `MostrarSegundaRejilla`
 
 
 ## Anexo 4
@@ -166,8 +166,8 @@ Clase `Anexo5`; origen: `ANEXO 5.docx`.
 
 Agrupar o mostrar por separado los campos de  : "Segunda rejilla"
 llamar o titular a esta agrupacion como : "TRATANDOSE DE PERSONAS QUE TENGAN SU LUGAR DE RESIDENCIA EN EL EXTRANJERO Y A LA VEZ CUENTEN CON DOMICILIO EN TERRITORIO NACIONAL DONDE PUEDAN RECIBIR CORRESPONDENCIA SE DEBERA ASENTAR LOS DATOS RELATIVOS A DICHO DOMICILIO " 
-Agregar un checkBox Para habilitar o deshabiltar toda la agrupacion  "Segunda rejilla" ya que es opcional si se deshabilita permitir dejar los campos vacios
-Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : SegundaRejilla
+Agregar un checkBox para habilitar o deshabilitar toda la agrupación "Segunda rejilla" con el rótulo **Mostrar campos de residencia en el extranjero (si esta opción está deshabilitada, no se incluirán en el reporte)**. Si se deshabilita, se permite dejar los campos vacíos.
+Campo para controlar y guarda si "Segunda rejilla" esta habilitada  es : `MostrarSegundaRejilla`
 
 ## Anexo 6
 

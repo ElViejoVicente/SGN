@@ -378,6 +378,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.modal-fields-4 {
+    grid-template-columns: 100px 100px 135px max-content;
+    overflow-x: auto;
+}
+
+.modal-field-checkbox {
+    align-self: end;
+}
+
 .modal-fields-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }

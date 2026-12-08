@@ -148,9 +148,17 @@
             if (!idExpedienteUnico) { return; }
             window.open('../ReportesAnexos/reporteExUnicoV2.aspx?IdExpedienteUnico=' + encodeURIComponent(idExpedienteUnico), '_blank');
         }
+        function actualizarSegundaRejilla(s) {
+            var grupo = s.GetMainElement().closest('.dynamic-group-section').querySelector('.dynamic-form-grid');
+            grupo.style.display = s.GetChecked() ? '' : 'none';
+        }
         function guardarExpediente() {
             hidDocumentosAnexo.Set('Seleccionados', cblDocumentosAnexo.GetSelectedValues());
             var valido = ASPxClientEdit.ValidateGroup('Anexo');
+            var segundaRejilla = ASPxClientControl.GetControlCollection().GetByName('chkSegundaRejilla');
+            if (segundaRejilla && document.contains(segundaRejilla.GetMainElement()) && segundaRejilla.GetChecked()) {
+                valido = ASPxClientEdit.ValidateGroup('SegundaRejilla') && valido;
+            }
             if (!txtActividadVulnerable.GetIsValid()) {
                 pcExpediente.SetActiveTabIndex(0);
                 txtActividadVulnerable.Focus();
@@ -283,7 +291,7 @@
 
         <dx:ASPxPopupControl ID="ppExpediente" runat="server" ClientInstanceName="ppExpediente"
             HeaderText="Generar Expediente Individual" Modal="true" CloseAction="CloseButton"
-            PopupHorizontalAlign="WindowCenter" PopupVerticalAlign="WindowCenter" Width="1100px"
+            PopupHorizontalAlign="WindowCenter" PopupVerticalAlign="WindowCenter" Width="1200px"
             AllowDragging="true" CssClass="exp-modal">
             <ContentCollection>
                 <dx:PopupControlContentControl runat="server">
@@ -386,12 +394,20 @@
                                                         </div>
                                                         <div class="anexo-fixed-bottom">
                                                             <div class="modal-section-title">Datos complementarios <span class="optional-label">Opcionales</span></div>
-                                                            <div class="modal-fields modal-fields-2">
+                                                            <div class="modal-fields modal-fields-4">
                                                                 <div class="modal-field">
                                                                     <span>Instrumento</span><dx:ASPxTextBox ID="txtInstrumento" runat="server" Width="100%" />
                                                                 </div>
                                                                 <div class="modal-field">
                                                                     <span>Volumen</span><dx:ASPxTextBox ID="txtVolumen" runat="server" Width="100%" />
+                                                                </div>
+                                                                <div class="modal-field">
+                                                                    <span>Fecha Impresi&oacute;n</span>
+                                                                    <dx:ASPxDateEdit ID="dtFechaImpresion" runat="server" Width="100%"
+                                                                        DisplayFormatString="dd/MM/yyyy" EditFormat="Custom" EditFormatString="dd/MM/yyyy" />
+                                                                </div>
+                                                                <div class="modal-field modal-field-checkbox">
+                                                                    <dx:ASPxCheckBox ID="chkFirmaNotario" runat="server" Text="Agregar VoBo Notario" />
                                                                 </div>
                                                             </div>
                                                         </div>

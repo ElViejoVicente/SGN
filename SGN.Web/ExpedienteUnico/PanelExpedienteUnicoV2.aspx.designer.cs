@@ -303,6 +303,24 @@ namespace SGN.Web.ExpedienteUnico
         protected global::DevExpress.Web.ASPxTextBox txtVolumen;
 
         /// <summary>
+        /// Control dtFechaImpresion.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxDateEdit dtFechaImpresion;
+
+        /// <summary>
+        /// Control chkFirmaNotario.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::DevExpress.Web.ASPxCheckBox chkFirmaNotario;
+
+        /// <summary>
         /// Control btnGuardarExpediente.
         /// </summary>
         /// <remarks>

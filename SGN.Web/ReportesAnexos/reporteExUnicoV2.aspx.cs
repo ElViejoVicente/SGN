@@ -70,7 +70,7 @@ namespace SGN.Web.ReportesAnexos
                         if (tipoReporte == null)
                             throw new InvalidOperationException("ReportInterna no corresponde a un XtraReport válido: " + catalogo.ReportInterna + ".");
 
-                        object anexo = DeserializarAnexo(datosExpedienteUnico.AnexoSnapshot, tipoAnexo);
+                        AnexoBase anexo = DeserializarAnexo(datosExpedienteUnico.AnexoSnapshot, tipoAnexo);
                         XtraReport reporteFormato = (XtraReport)Activator.CreateInstance(tipoReporte);
 
 
@@ -82,12 +82,12 @@ namespace SGN.Web.ReportesAnexos
                         Array datosReporte = Array.CreateInstance(tipoAnexo, 1);
                         datosReporte.SetValue(anexo, 0);
                         reporteFormato.DataSource = datosReporte;
-                        VincularBandasDetalle(reporteFormato.Bands, datosReporte, anexo as AnexoBase);
+                        VincularBandasDetalle(reporteFormato.Bands, datosReporte, anexo);
 
-                        DateTime fecha = DateTime.Now;
+                        DateTime fecha = anexo.FechaImpresion;
                         CultureInfo cultura = CultureInfo.GetCultureInfo("es-MX");
 
-              
+
                         reporteFormato.RequestParameters = false;
                         AsignarParametro(reporteFormato, "ActividadVulnerable", datosExpedienteUnico.ActividadVulnerable);
                         AsignarParametro(reporteFormato, "Anio", fecha.Year);
@@ -98,6 +98,12 @@ namespace SGN.Web.ReportesAnexos
                         AsignarParametro(reporteFormato, "Mes", fecha.ToString("MMMM", cultura).ToUpper(cultura));
                         AsignarParametro(reporteFormato, "Volumen", datosExpedienteUnico.Volumen);
                         AsignarParametro(reporteFormato, "NumeroExpediente", datosExpedienteUnico.NumExpediente);
+
+                        if (reporteFormato.FindControl("pnFirmaNotario", true) is XRPanel panelFirmaNotario)
+                            panelFirmaNotario.Visible = anexo.FirmaNotario;
+
+                        if (reporteFormato.FindControl("pnSegundaRejilla", true) is XRPanel panelSegundaRejilla)
+                            panelSegundaRejilla.Visible = anexo.MostrarSegundaRejilla;
 
                         reporteFormato.CreateDocument();
                         reporte.Pages.AddRange(reporteFormato.Pages);
@@ -145,11 +151,11 @@ namespace SGN.Web.ReportesAnexos
                 string.Equals(Regex.Replace(x.Name, "[^a-zA-Z0-9]", string.Empty), nombreNormalizado, StringComparison.OrdinalIgnoreCase));
         }
 
-        private static object DeserializarAnexo(string snapshot, Type tipoAnexo)
+        private static AnexoBase DeserializarAnexo(string snapshot, Type tipoAnexo)
         {
             try
             {
-                return JsonConvert.DeserializeObject(snapshot, tipoAnexo);
+                return (AnexoBase)JsonConvert.DeserializeObject(snapshot, tipoAnexo);
             }
             catch (JsonSerializationException)
             {
@@ -157,7 +163,7 @@ namespace SGN.Web.ReportesAnexos
                 // se almacenaba como una lista en vez de un diccionario.
                 JObject json = JObject.Parse(snapshot);
                 json.Remove("DocumentosSeleccionados");
-                return json.ToObject(tipoAnexo);
+                return (AnexoBase)json.ToObject(tipoAnexo);
             }
         }
 

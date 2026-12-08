@@ -320,6 +320,8 @@ namespace SGN.Web.ExpedienteUnico
             cbAnexo.SelectedIndex = -1;
             txtInstrumento.Text = string.Empty;
             txtVolumen.Text = string.Empty;
+            dtFechaImpresion.Date = DateTime.Today;
+            chkFirmaNotario.Checked = false;
             txtActividadVulnerable.Text = registro.ActividadVulnerable;
             pcExpediente.ActiveTabIndex = 0;
 
@@ -339,6 +341,8 @@ namespace SGN.Web.ExpedienteUnico
                 cbAnexo.Value = catalogo.IdAnexo;
                 txtInstrumento.Text = ExpedienteControlSeleccionado.Instrumento;
                 txtVolumen.Text = ExpedienteControlSeleccionado.Volumen;
+                dtFechaImpresion.Date = AnexoSeleccionado.FechaImpresion.Date;
+                chkFirmaNotario.Checked = AnexoSeleccionado.FirmaNotario;
                 txtActividadVulnerable.Text = ExpedienteControlSeleccionado.ActividadVulnerable;
                 CrearFormularioAnexo(AnexoSeleccionado);
                 CargarDocumentosAnexo(catalogo.IdAnexo, AnexoSeleccionado.DocumentosSeleccionados);
@@ -479,12 +483,14 @@ namespace SGN.Web.ExpedienteUnico
             foreach (PropertyInfo propiedad in anexo.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(x => x.CanRead && x.CanWrite && x.DeclaringType != typeof(AnexoBase)))
             {
                 string etiquetaCampo = ObtenerEtiquetaCampo(propiedad.Name, metadata);
-                bool perteneceGrupo = !string.IsNullOrWhiteSpace(metadata.PrefijoGrupo) && etiquetaCampo.StartsWith(metadata.PrefijoGrupo + ":", StringComparison.OrdinalIgnoreCase);
+                bool perteneceGrupo = metadata.PerteneceAlGrupo(etiquetaCampo);
                 if (perteneceGrupo) etiquetaCampo = etiquetaCampo.Substring(etiquetaCampo.IndexOf(':') + 1).Trim();
 
                 Panel campo = new Panel { CssClass = "modal-field dynamic-field" };
                 ASPxLabel etiqueta = new ASPxLabel { Text = etiquetaCampo, CssClass = "dynamic-label" };
                 ASPxEdit editor = CrearEditor(propiedad, propiedad.GetValue(anexo, null));
+                if (perteneceGrupo && metadata.GrupoOpcional)
+                    editor.ValidationSettings.ValidationGroup = "SegundaRejilla";
                 campo.Controls.Add(etiqueta);
                 campo.Controls.Add(editor);
                 (perteneceGrupo ? contenedorGrupo : contenedor).Controls.Add(campo);
@@ -494,6 +500,19 @@ namespace SGN.Web.ExpedienteUnico
             {
                 Panel seccion = new Panel { CssClass = "dynamic-group-section" };
                 seccion.Controls.Add(new ASPxLabel { Text = metadata.TituloGrupo, CssClass = "dynamic-group-title" });
+                if (metadata.GrupoOpcional)
+                {
+                    ASPxCheckBox casilla = new ASPxCheckBox
+                    {
+                        ID = "chkSegundaRejilla",
+                        ClientInstanceName = "chkSegundaRejilla",
+                        Text = "Mostrar campos de residencia en el extranjero (si esta opción está deshabilitada, no se incluirán en el reporte)",
+                        Checked = anexo.MostrarSegundaRejilla
+                    };
+                    casilla.ClientSideEvents.Init = "actualizarSegundaRejilla";
+                    casilla.ClientSideEvents.CheckedChanged = "actualizarSegundaRejilla";
+                    seccion.Controls.Add(casilla);
+                }
                 seccion.Controls.Add(contenedorGrupo);
                 phCamposAnexo.Controls.Add(seccion);
             }
@@ -573,7 +592,7 @@ namespace SGN.Web.ExpedienteUnico
 
         private Dictionary<string, AnexoMapeo> CargarMapeosAnexos()
         {
-            const string cacheKey = "MapeosCamposAnexosV3";
+            const string cacheKey = "MapeosCamposAnexosV4";
             Dictionary<string, AnexoMapeo> cache = Application[cacheKey] as Dictionary<string, AnexoMapeo>;
             if (cache != null) return cache;
             cache = new Dictionary<string, AnexoMapeo>(StringComparer.OrdinalIgnoreCase);
@@ -588,14 +607,23 @@ namespace SGN.Web.ExpedienteUnico
                     List<string> clasesActuales = new List<string>();
                     while ((linea = reader.ReadLine()) != null)
                     {
-                        Match encabezado = Regex.Match(linea, @"^##\s+Anexo(?:s)?\s+(?<numero>.+)$", RegexOptions.IgnoreCase);
+                        Match encabezado = Regex.Match(linea, @"^##\s+Anexo(?<plural>s)?\s+(?<numero>.+)$", RegexOptions.IgnoreCase);
                         if (encabezado.Success)
                         {
                             string sufijo = Regex.Replace(encabezado.Groups["numero"].Value, @"\s+", string.Empty);
-                            clasesActuales = sufijo == "3"
-                                ? new List<string> { "Anexo3", "Anexo3ConApoderado", "Anexo3ConTestigoARuegoYEncargo", "Anexo3GestorDeNegocios" }
+                            clasesActuales = encabezado.Groups["plural"].Success
+                                ? new List<string>()
                                 : new List<string> { "Anexo" + sufijo };
                             foreach (string clase in clasesActuales) if (!cache.ContainsKey(clase)) cache[clase] = new AnexoMapeo();
+                            continue;
+                        }
+
+                        Match claseOrigen = Regex.Match(linea, @"^\|\s*\x60(?<clase>Anexo\w+)\x60\s*\|\s*\x60[^|\x60]+\.docx\x60\s*\|$", RegexOptions.IgnoreCase);
+                        if (claseOrigen.Success)
+                        {
+                            string clase = claseOrigen.Groups["clase"].Value;
+                            clasesActuales.Add(clase);
+                            if (!cache.ContainsKey(clase)) cache[clase] = new AnexoMapeo();
                             continue;
                         }
 
@@ -612,14 +640,16 @@ namespace SGN.Web.ExpedienteUnico
                             continue;
                         }
 
-                        Match grupo = Regex.Match(linea, "Agrupar.*?:\\s*\"(?<prefijo>[^\"]+)\".*?titul(?:o|ar).*?:\\s*\"(?<titulo>[^\"]+)\"", RegexOptions.IgnoreCase);
-                        if (grupo.Success)
+                        Match grupo = Regex.Match(linea, "^Agrupar.*?:\\s*\"(?<prefijo>[^\"]+)\"", RegexOptions.IgnoreCase);
+                        Match titulo = Regex.Match(linea, "^llamar o titular.*?:\\s*\"(?<titulo>[^\"]+)\"", RegexOptions.IgnoreCase);
+                        Match casilla = Regex.Match(linea, "^Agregar un checkBox.*?\"(?<grupo>[^\"]+)\"", RegexOptions.IgnoreCase);
+                        foreach (string clase in clasesActuales)
                         {
-                            foreach (string clase in clasesActuales)
-                            {
-                                cache[clase].PrefijoGrupo = grupo.Groups["prefijo"].Value.Trim();
-                                cache[clase].TituloGrupo = grupo.Groups["titulo"].Value.Trim();
-                            }
+                            AnexoMapeo metadata = cache[clase];
+                            if (grupo.Success) metadata.PrefijoGrupo = grupo.Groups["prefijo"].Value.Trim();
+                            if (titulo.Success) metadata.TituloGrupo = titulo.Groups["titulo"].Value.Trim();
+                            if (casilla.Success && string.Equals(casilla.Groups["grupo"].Value, metadata.PrefijoGrupo, StringComparison.OrdinalIgnoreCase))
+                                metadata.GrupoOpcional = true;
                         }
                     }
                 }
@@ -634,6 +664,13 @@ namespace SGN.Web.ExpedienteUnico
             public Dictionary<string, string> CamposOrigen { get; private set; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             public string PrefijoGrupo { get; set; }
             public string TituloGrupo { get; set; }
+            public bool GrupoOpcional { get; set; }
+
+            public bool PerteneceAlGrupo(string etiqueta)
+            {
+                return !string.IsNullOrWhiteSpace(PrefijoGrupo) &&
+                    etiqueta.StartsWith(PrefijoGrupo + ":", StringComparison.OrdinalIgnoreCase);
+            }
         }
 
         private void GuardarExpediente()
@@ -641,18 +678,29 @@ namespace SGN.Web.ExpedienteUnico
             ListaExpedienteUnicoV2 registro = RegistroSeleccionado;
             if (registro == null || AnexoSeleccionado == null || cbAnexo.Value == null) throw new InvalidOperationException("Seleccione un anexo y capture sus campos obligatorios.");
 
+            AnexoMapeo metadata = ObtenerMapeoAnexo(AnexoSeleccionado.GetType().Name);
+            ASPxCheckBox casillaSegundaRejilla = BuscarControl(phCamposAnexo, "chkSegundaRejilla") as ASPxCheckBox;
+            bool mostrarSegundaRejilla = metadata.GrupoOpcional && casillaSegundaRejilla != null && casillaSegundaRejilla.Checked;
+
             foreach (PropertyInfo propiedad in AnexoSeleccionado.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(x => x.CanWrite && x.DeclaringType != typeof(AnexoBase)))
             {
+                string etiquetaCampo = ObtenerEtiquetaCampo(propiedad.Name, metadata);
+                if (metadata.GrupoOpcional && !mostrarSegundaRejilla && metadata.PerteneceAlGrupo(etiquetaCampo))
+                    continue;
+
                 ASPxEdit editor = BuscarControl(phCamposAnexo, "fld_" + propiedad.Name) as ASPxEdit;
                 object valor = ObtenerValorEditor(editor, propiedad);
                 if (valor == null || string.IsNullOrWhiteSpace(Convert.ToString(valor)))
-                    throw new InvalidOperationException("Todos los campos del anexo son obligatorios. Verifique: " + ObtenerEtiquetaCampo(propiedad.Name, ObtenerMapeoAnexo(AnexoSeleccionado.GetType().Name)));
+                    throw new InvalidOperationException("Todos los campos del anexo son obligatorios. Verifique: " + etiquetaCampo);
                 propiedad.SetValue(AnexoSeleccionado, valor, null);
             }
 
             string actividadVulnerable = ValidarActividadVulnerable(txtActividadVulnerable.Text);
             Cat_Anexos catalogo = CatAnexos.First(x => x.IdAnexo == Convert.ToString(cbAnexo.Value));
             AnexoSeleccionado.DocumentosSeleccionados = ObtenerDocumentosSeleccionados();
+            AnexoSeleccionado.FirmaNotario = chkFirmaNotario.Checked;
+            AnexoSeleccionado.MostrarSegundaRejilla = mostrarSegundaRejilla;
+            AnexoSeleccionado.FechaImpresion = dtFechaImpresion.Value is DateTime fechaImpresion ? fechaImpresion.Date : DateTime.Today;
             bool esNuevo = ExpedienteControlSeleccionado == null || string.IsNullOrWhiteSpace(ExpedienteControlSeleccionado.IdExpedienteUnico);
             if (esNuevo) ExpedienteControlSeleccionado = new ExpedienteUnicoControl { FechaCreacionVersion = DateTime.Now };
 

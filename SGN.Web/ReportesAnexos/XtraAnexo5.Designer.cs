@@ -40,7 +40,7 @@
             this.xrLabel65 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
-            this.xrPanel1 = new DevExpress.XtraReports.UI.XRPanel();
+            this.pnSegundaRejilla = new DevExpress.XtraReports.UI.XRPanel();
             this.xrLabel80 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel79 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel78 = new DevExpress.XtraReports.UI.XRLabel();
@@ -257,7 +257,7 @@
             // Detail
             // 
             this.Detail.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrPanel1,
+            this.pnSegundaRejilla,
             this.xrLabel69,
             this.xrLabel68,
             this.xrLabel67,
@@ -320,9 +320,9 @@
             this.Detail.HeightF = 1226.58F;
             this.Detail.Name = "Detail";
             // 
-            // xrPanel1
+            // pnSegundaRejilla
             // 
-            this.xrPanel1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.pnSegundaRejilla.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
             this.xrLabel80,
             this.xrLabel79,
             this.xrLabel78,
@@ -344,9 +344,9 @@
             this.xrLabel44,
             this.xrLabel31,
             this.xrLabel40});
-            this.xrPanel1.LocationFloat = new DevExpress.Utils.PointFloat(0.0001271566F, 699.0836F);
-            this.xrPanel1.Name = "xrPanel1";
-            this.xrPanel1.SizeF = new System.Drawing.SizeF(757.9999F, 245.8333F);
+            this.pnSegundaRejilla.LocationFloat = new DevExpress.Utils.PointFloat(0.0001271566F, 699.0836F);
+            this.pnSegundaRejilla.Name = "pnSegundaRejilla";
+            this.pnSegundaRejilla.SizeF = new System.Drawing.SizeF(757.9999F, 245.8333F);
             // 
             // xrLabel80
             // 
@@ -1590,6 +1590,6 @@
         private DevExpress.XtraReports.UI.XRPanel pnFirmaNotario;
         private DevExpress.XtraReports.UI.XRLabel xrLabel51;
         private DevExpress.XtraReports.UI.XRLabel xrLabel50;
-        private DevExpress.XtraReports.UI.XRPanel xrPanel1;
+        private DevExpress.XtraReports.UI.XRPanel pnSegundaRejilla;
     }
 }
