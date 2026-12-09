@@ -331,14 +331,14 @@ llamar o titular a esta agrupacion como : "DEL APODERADO LEGAL O DELEGADO  FIDUC
 
 Clase `Anexo10`; origen: `ANEXO 10.docx`.
 
-| Propiedad | Etiqueta de la rejilla de origen |
-|---|---|
-| `Nombres` | NOMBRE |
-| `ApellidoPaterno` | PRIMER APELLIDO |
-| `ApellidoMaterno` | SEGUNDO APELLIDO |
+| Propiedad | Etiqueta de la rejilla de origen | PreCargar con el Campo Origen|
+|---|---|---|
+| `Nombres` | NOMBRE | Nombres |
+| `ApellidoPaterno` | PRIMER APELLIDO | ApellidoPaterno |
+| `ApellidoMaterno` | SEGUNDO APELLIDO | ApellidoMaterno |
 | `Rfc` | CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES |
 | `Curp` | CLAVE UNICA DE REGISTRO DE POBLACION |
-| `FechaNacimiento` | FECHA DE NACIMIENTO |
+| `FechaNacimiento` | FECHA DE NACIMIENTO | FechaNacimiento |
 | `Cargo` | CARGO |
 | `AmbitoAdscripcion` | Area de adscripcion: AMBITO |
 | `EstadoAdscripcion` | Area de adscripcion: ESTADO |

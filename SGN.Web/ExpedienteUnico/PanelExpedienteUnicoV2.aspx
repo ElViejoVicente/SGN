@@ -152,6 +152,12 @@
             var grupo = s.GetMainElement().closest('.dynamic-group-section').querySelector('.dynamic-form-grid');
             grupo.style.display = s.GetChecked() ? '' : 'none';
         }
+        function ejecutarCallbackExpediente(parametro) {
+            if (window.cblDocumentosAnexo && window.hidDocumentosAnexo) {
+                hidDocumentosAnexo.Set('Seleccionados', cblDocumentosAnexo.GetSelectedValues());
+            }
+            cpExpediente.PerformCallback(parametro);
+        }
         function guardarExpediente() {
             hidDocumentosAnexo.Set('Seleccionados', cblDocumentosAnexo.GetSelectedValues());
             var valido = ASPxClientEdit.ValidateGroup('Anexo');

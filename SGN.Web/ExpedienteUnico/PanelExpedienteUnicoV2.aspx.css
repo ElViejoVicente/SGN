@@ -441,6 +441,23 @@
     border-top: 1px solid #cfd9e4;
 }
 
+.dependent-block {
+    margin: 0 0 16px;
+    padding: 14px;
+    border: 1px solid #d8e0e8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.dependent-block > .dynamic-label {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dependent-block > .dxbButton {
+    margin-top: 10px;
+}
+
 .dynamic-group-title {
     display: block;
     margin-bottom: 14px;

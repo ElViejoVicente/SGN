@@ -182,6 +182,13 @@ namespace SGN.Web.ReportesAnexos
                 DetailReportBand detalle = banda as DetailReportBand;
                 if (detalle == null) continue;
 
+                if (anexo is Anexo10 anexo10 &&
+                    string.Equals(detalle.Name, "DetDependientesEconimicos", StringComparison.OrdinalIgnoreCase))
+                {
+                    detalle.Visible = anexo10.ListaDependientesEconomicos != null &&
+                        anexo10.ListaDependientesEconomicos.Any();
+                }
+
                 if (string.Equals(detalle.DataMember, "DocumentosSeleccionados", StringComparison.OrdinalIgnoreCase) && anexo != null)
                 {
                     // XtraReports enumera Dictionary<string,string>, pero no publica

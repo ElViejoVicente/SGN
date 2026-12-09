@@ -478,16 +478,16 @@ namespace SGN.Web.ExpedienteUnico
             if (anexo == null) return;
 
             AnexoMapeo metadata = ObtenerMapeoAnexo(anexo.GetType().Name);
-            Panel contenedor = new Panel { CssClass = "dynamic-form-grid" };
-            Panel contenedorGrupo = new Panel { CssClass = "dynamic-form-grid" };
-            foreach (PropertyInfo propiedad in anexo.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(x => x.CanRead && x.CanWrite && x.DeclaringType != typeof(AnexoBase)))
+            Panel contenedor = new Panel { ID = "dynamicFields", CssClass = "dynamic-form-grid" };
+            Panel contenedorGrupo = new Panel { ID = "dynamicGroupedFields", CssClass = "dynamic-form-grid" };
+            foreach (PropertyInfo propiedad in anexo.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(x => x.CanRead && x.CanWrite && x.DeclaringType != typeof(AnexoBase) && (x.PropertyType == typeof(string) || !typeof(IEnumerable).IsAssignableFrom(x.PropertyType))))
             {
                 string etiquetaCampo = ObtenerEtiquetaCampo(propiedad.Name, metadata);
                 bool perteneceGrupo = metadata.PerteneceAlGrupo(etiquetaCampo);
                 if (perteneceGrupo) etiquetaCampo = etiquetaCampo.Substring(etiquetaCampo.IndexOf(':') + 1).Trim();
 
-                Panel campo = new Panel { CssClass = "modal-field dynamic-field" };
-                ASPxLabel etiqueta = new ASPxLabel { Text = etiquetaCampo, CssClass = "dynamic-label" };
+                Panel campo = new Panel { ID = "field_" + propiedad.Name, CssClass = "modal-field dynamic-field" };
+                ASPxLabel etiqueta = new ASPxLabel { ID = "label_" + propiedad.Name, Text = etiquetaCampo, CssClass = "dynamic-label" };
                 ASPxEdit editor = CrearEditor(propiedad, propiedad.GetValue(anexo, null));
                 if (perteneceGrupo && metadata.GrupoOpcional)
                     editor.ValidationSettings.ValidationGroup = "SegundaRejilla";
@@ -498,8 +498,8 @@ namespace SGN.Web.ExpedienteUnico
             phCamposAnexo.Controls.Add(contenedor);
             if (contenedorGrupo.Controls.Count > 0)
             {
-                Panel seccion = new Panel { CssClass = "dynamic-group-section" };
-                seccion.Controls.Add(new ASPxLabel { Text = metadata.TituloGrupo, CssClass = "dynamic-group-title" });
+                Panel seccion = new Panel { ID = "dynamicGroupSection", CssClass = "dynamic-group-section" };
+                seccion.Controls.Add(new ASPxLabel { ID = "dynamicGroupTitle", Text = metadata.TituloGrupo, CssClass = "dynamic-group-title" });
                 if (metadata.GrupoOpcional)
                 {
                     ASPxCheckBox casilla = new ASPxCheckBox
@@ -516,6 +516,63 @@ namespace SGN.Web.ExpedienteUnico
                 seccion.Controls.Add(contenedorGrupo);
                 phCamposAnexo.Controls.Add(seccion);
             }
+
+            if (anexo is Anexo10 anexo10)
+                CrearSeccionDependientes(anexo10);
+        }
+
+        private void CrearSeccionDependientes(Anexo10 anexo)
+        {
+            Panel seccion = new Panel { ID = "dependentsSection", CssClass = "dynamic-group-section" };
+            seccion.Controls.Add(new ASPxLabel { ID = "dependentsTitle", Text = "II. DEPENDIENTES ECONOMICOS", CssClass = "dynamic-group-title" });
+            List<ListaDependientesEconomicos> dependientes = anexo.ListaDependientesEconomicos ?? new List<ListaDependientesEconomicos>();
+            string[] propiedades = { "Nombres", "ApellidoPaterno", "ApellidoMaterno", "Curp", "Rfc", "Parentesco" };
+            string[] etiquetas = { "NOMBRE", "PRIMER APELLIDO", "SEGUNDO APELLIDO", "CLAVE UNICA DE REGISTRO DE POBLACION DEL DEPENDIENTE ECONOMICO", "CLAVE DE REGISTRO FEDERAL DE CONTRIBUYENTES", "PARENTESCO" };
+            for (int i = 0; i < dependientes.Count; i++)
+            {
+                Panel bloque = new Panel { ID = "dependentBlock_" + i, CssClass = "dependent-block" };
+                bloque.Controls.Add(new ASPxLabel { ID = "dependentTitle_" + i, Text = "Dependiente económico " + (i + 1), CssClass = "dynamic-label" });
+                Panel campos = new Panel { ID = "dependentFields_" + i, CssClass = "dynamic-form-grid" };
+                for (int j = 0; j < propiedades.Length; j++)
+                {
+                    PropertyInfo propiedad = typeof(ListaDependientesEconomicos).GetProperty(propiedades[j]);
+                    Panel campo = new Panel { ID = "dependentField_" + i + "_" + propiedades[j], CssClass = "modal-field dynamic-field" };
+                    campo.Controls.Add(new ASPxLabel { ID = "dependentLabel_" + i + "_" + propiedades[j], Text = etiquetas[j], CssClass = "dynamic-label" });
+                    ASPxEdit editor = CrearEditor(propiedad, propiedad.GetValue(dependientes[i], null));
+                    editor.ID = "dep_" + i + "_" + propiedades[j];
+                    editor.ValidationSettings.ValidationGroup = "Dependientes";
+                    campo.Controls.Add(editor);
+                    campos.Controls.Add(campo);
+                }
+                bloque.Controls.Add(campos);
+                ASPxButton quitar = new ASPxButton { ID = "removeDependent_" + i, Text = "Quitar dependiente", AutoPostBack = false };
+                quitar.ClientSideEvents.Click = "function(s,e){ejecutarCallbackExpediente('DependienteQuitar|" + i + "');}";
+                bloque.Controls.Add(quitar);
+                seccion.Controls.Add(bloque);
+            }
+            ASPxButton agregar = new ASPxButton { ID = "addDependent", Text = "Agregar beneficiario", AutoPostBack = false };
+            agregar.ClientSideEvents.Click = "function(s,e){ejecutarCallbackExpediente('DependienteAgregar');}";
+            seccion.Controls.Add(agregar);
+            phCamposAnexo.Controls.Add(seccion);
+        }
+
+        private void LeerDependientesDelFormulario(Anexo10 anexo)
+        {
+            List<ListaDependientesEconomicos> dependientes = new List<ListaDependientesEconomicos>();
+            string[] propiedades = { "Nombres", "ApellidoPaterno", "ApellidoMaterno", "Curp", "Rfc", "Parentesco" };
+            for (int i = 0; ; i++)
+            {
+                if (BuscarControl(phCamposAnexo, "dep_" + i + "_Nombres") == null) break;
+                ListaDependientesEconomicos dependiente = new ListaDependientesEconomicos();
+                foreach (string nombre in propiedades)
+                {
+                    PropertyInfo propiedad = typeof(ListaDependientesEconomicos).GetProperty(nombre);
+                    ASPxEdit editor = BuscarControl(phCamposAnexo, "dep_" + i + "_" + nombre) as ASPxEdit;
+                    propiedad.SetValue(dependiente, editor == null ? string.Empty : Convert.ToString(ObtenerValorEditor(editor, propiedad)) ?? string.Empty, null);
+                }
+                dependientes.Add(dependiente);
+            }
+            anexo.ListaDependientesEconomicos = dependientes;
         }
 
         private ASPxEdit CrearEditor(PropertyInfo propiedad, object valor)
@@ -592,7 +649,7 @@ namespace SGN.Web.ExpedienteUnico
 
         private Dictionary<string, AnexoMapeo> CargarMapeosAnexos()
         {
-            const string cacheKey = "MapeosCamposAnexosV4";
+            const string cacheKey = "MapeosCamposAnexosV5";
             Dictionary<string, AnexoMapeo> cache = Application[cacheKey] as Dictionary<string, AnexoMapeo>;
             if (cache != null) return cache;
             cache = new Dictionary<string, AnexoMapeo>(StringComparer.OrdinalIgnoreCase);
@@ -684,6 +741,7 @@ namespace SGN.Web.ExpedienteUnico
 
             foreach (PropertyInfo propiedad in AnexoSeleccionado.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public).Where(x => x.CanWrite && x.DeclaringType != typeof(AnexoBase)))
             {
+                if (propiedad.PropertyType != typeof(string) && typeof(IEnumerable).IsAssignableFrom(propiedad.PropertyType)) continue;
                 string etiquetaCampo = ObtenerEtiquetaCampo(propiedad.Name, metadata);
                 if (metadata.GrupoOpcional && !mostrarSegundaRejilla && metadata.PerteneceAlGrupo(etiquetaCampo))
                     continue;
@@ -693,6 +751,14 @@ namespace SGN.Web.ExpedienteUnico
                 if (valor == null || string.IsNullOrWhiteSpace(Convert.ToString(valor)))
                     throw new InvalidOperationException("Todos los campos del anexo son obligatorios. Verifique: " + etiquetaCampo);
                 propiedad.SetValue(AnexoSeleccionado, valor, null);
+            }
+
+            if (AnexoSeleccionado is Anexo10 anexo10)
+            {
+                LeerDependientesDelFormulario(anexo10);
+                for (int i = 0; i < anexo10.ListaDependientesEconomicos.Count; i++)
+                    if (anexo10.ListaDependientesEconomicos[i].GetType().GetProperties().Any(p => string.IsNullOrWhiteSpace(Convert.ToString(p.GetValue(anexo10.ListaDependientesEconomicos[i], null)))))
+                        throw new InvalidOperationException("Complete todos los campos del dependiente económico " + (i + 1) + ".");
             }
 
             string actividadVulnerable = ValidarActividadVulnerable(txtActividadVulnerable.Text);
@@ -862,6 +928,18 @@ namespace SGN.Web.ExpedienteUnico
                         break;
                     case "Guardar":
                         GuardarExpediente();
+                        break;
+                    case "DependienteAgregar":
+                    case "DependienteQuitar":
+                        if (AnexoSeleccionado is Anexo10 anexo10)
+                        {
+                            anexo10.DocumentosSeleccionados = ObtenerDocumentosSeleccionados();
+                            LeerDependientesDelFormulario(anexo10);
+                            if (partes[0] == "DependienteAgregar") anexo10.ListaDependientesEconomicos.Add(new ListaDependientesEconomicos());
+                            else if (partes.Length > 1 && int.TryParse(partes[1], out int indice) && indice >= 0 && indice < anexo10.ListaDependientesEconomicos.Count) anexo10.ListaDependientesEconomicos.RemoveAt(indice);
+                            CrearFormularioAnexo(anexo10);
+                            CargarDocumentosAnexo(Convert.ToString(cbAnexo.Value), anexo10.DocumentosSeleccionados);
+                        }
                         break;
                 }
             }
